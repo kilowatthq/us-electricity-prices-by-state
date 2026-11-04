@@ -17,7 +17,7 @@ jobs:
       FILE: data/electricity-prices-by-state-monthly.csv
       HEADER: state,state_code,sector,period,price_cents_per_kwh,revenue_million_usd,sales_million_kwh,customers
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The host blocks anonymous user agents, so say who is asking.
       - name: Download
