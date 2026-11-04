@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "US electricity prices by state, monthly, 2001 to today"
+abstract: "Monthly average retail electricity price, revenue, sales and customers for all 50 states and the District of Columbia, by sector, from January 2001. Source: U.S. Energy Information Administration (EIA)."
+authors:
+  - name: "KilowattHQ"
+    website: "https://kilowatthq.com"
+url: "https://kilowatthq.com/electricity-rates"
+repository: "https://github.com/kilowatthq/us-electricity-prices-by-state"
+license: CC0-1.0
+keywords:
+  - electricity prices
+  - electricity rates
+  - energy data
+  - EIA
+  - United States

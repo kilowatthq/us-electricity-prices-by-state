@@ -1,0 +1,50 @@
+name: Refresh data
+
+# EIA publishes a new month late in the month; kilowatthq.com ingests it the same
+# day. Running on the 2nd picks it up. Run it by hand from the Actions tab any time.
+on:
+  schedule:
+    - cron: '17 6 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      FILE: data/electricity-prices-by-state-monthly.csv
+      HEADER: state,state_code,sector,period,price_cents_per_kwh,revenue_million_usd,sales_million_kwh,customers
+    steps:
+      - uses: actions/checkout@v4
+
+      # The host blocks anonymous user agents, so say who is asking.
+      - name: Download
+        run: |
+          curl -fsS --retry 3 --retry-delay 60 \
+            -A "kilowatthq-opendata-refresh/1.0 (+https://github.com/${{ github.repository }})" \
+            -o new.csv https://kilowatthq.com/data/all-states.csv
+
+      # Refuse anything that looks wrong rather than commit it. A failed run emails
+      # the repository owner; the old file stays in place.
+      - name: Check
+        run: |
+          [ "$(head -1 new.csv)" = "$HEADER" ] || { echo "Unexpected header"; exit 1; }
+          states=$(tail -n +2 new.csv | cut -d, -f2 | sort -u | wc -l)
+          [ "$states" -eq 51 ] || { echo "Expected 51 states and DC, got $states"; exit 1; }
+          old=$(wc -l < "$FILE"); new=$(wc -l < new.csv)
+          [ "$new" -ge "$old" ] || { echo "Row count fell from $old to $new"; exit 1; }
+
+      - name: Commit if changed
+        run: |
+          if cmp -s new.csv "$FILE"; then echo "No change"; rm new.csv; exit 0; fi
+          mv new.csv "$FILE"
+          through=$(tail -n +2 "$FILE" | cut -d, -f4 | sort | tail -1)
+          sed -i "s/^- \*\*Data through:\*\* .*/- **Data through:** $through/" README.md
+          sed -i "s/^- \*\*Last changed:\*\* .*/- **Last changed:** $(date -u +%F)/" README.md
+          git config user.name "KilowattHQ"
+          git config user.email "contact@kilowatthq.com"
+          git add "$FILE" README.md
+          git commit -m "Data through $through"
+          git push
