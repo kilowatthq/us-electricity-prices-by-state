@@ -8,8 +8,8 @@ Maintained by [KilowattHQ](https://kilowatthq.com), which publishes the same fig
 [state-by-state electricity rate pages](https://kilowatthq.com/electricity-rates).
 
 <!-- status:start -->
-- **Data through:** 2026-08
-- **Last changed:** 2026-11-04
+- **Data through:** 2026-09
+- **Last changed:** 2026-12-02
 <!-- status:end -->
 
 ## The file
