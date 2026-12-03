@@ -1,10 +1,12 @@
 name: Refresh data
 
 # EIA publishes a new month late in the month; kilowatthq.com ingests it the same
-# day. Running on the 2nd picks it up. Run it by hand from the Actions tab any time.
+# day. Runs daily (06:17 UTC) because GitHub can drop a scheduled run: a monthly
+# schedule never fired once. It commits only when the data changed, so most days
+# it does nothing. Run it by hand from the Actions tab any time.
 on:
   schedule:
-    - cron: '17 6 2 * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
