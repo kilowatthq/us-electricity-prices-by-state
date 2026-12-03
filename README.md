@@ -36,7 +36,7 @@ EIA's API v2, dataset
 ("Electricity Sales to Ultimate Customers", from Forms EIA-826, EIA-861 and EIA-861M).
 The values are EIA's own, unchanged. Nothing is estimated, filled in or adjusted.
 
-KilowattHQ reads the API every day. This repository copies the result once a month.
+KilowattHQ reads the API every day. This repository checks for a new copy every day.
 How the site uses the figures is described on its
 [methodology page](https://kilowatthq.com/methodology).
 
@@ -61,7 +61,7 @@ How the site uses the figures is described on its
 
 A GitHub Action downloads the file from
 [kilowatthq.com/data/all-states.csv](https://kilowatthq.com/data/all-states.csv) on
-the 2nd of every month and commits it only if something changed, including revisions
+every day and commits it only if something changed, including revisions
 to earlier months. The "Last changed" date above is the date of the most recent change.
 
 Single-state files are on the site too: `https://kilowatthq.com/data/<state>.csv`,
